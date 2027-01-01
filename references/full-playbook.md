@@ -44,3 +44,10 @@ This reference supplements `SKILL.md` with the complete stack audit, beginner ga
 - **App Stage 4:** *"Design approved. Stage 4 Build in a git worktree using subagent-driven development, TDD, and compose-preview verification."*
 - **App Stage 5 / Bugfix:** *"Bug on my Android test device: [symptom]. Capture `adb logcat` and screen/layout via android-cli, run systematic-debugging, add a regression test, fix, and re-deploy."*
 - **Game Stage 1:** *"New Godot 4.8 2D Android game: [idea]. Start Stage 1 of app-game-workflow — lock down the 30-second core loop and touch controls first."*
+
+## 5. Existing Project Starter Prompts
+
+- **Discovery:** *"This is an existing project. Follow app-game-workflow Step 0: run Discovery, write docs/current-state.md, and baseline the build and tests. Change nothing yet."*
+- **Feature:** *"Add [feature] to this existing app. Keep the current stack and conventions; short spec, plan, characterization tests first, then build."*
+- **Bug:** *"Existing app bug: [symptom]. Baseline first, then systematic-debugging with a regression test."*
+- **Migration:** *"Migrate [X to Y]. Write a migration plan with rollback and a Room migration tested on a copy of real data."*
