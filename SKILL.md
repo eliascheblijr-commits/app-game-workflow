@@ -1,6 +1,6 @@
 ---
 name: app-game-workflow
-description: Use when starting, scoping, architecting, designing, building, or testing a new app, Android app, Go backend, or Godot game from idea to release, or when the user asks to follow their AI-directed production workflow.
+description: Use when starting, scoping, architecting, designing, building, or testing a new app, Android app, Go backend, or Godot game from idea to release, when adding features to, fixing, auditing, or migrating an existing app or game project, or when the user asks to follow their AI-directed production workflow.
 ---
 
 # AI-Directed App & Game Production Workflow
@@ -8,6 +8,32 @@ description: Use when starting, scoping, architecting, designing, building, or t
 ## Operating Model
 
 The user acts as **Product Director & QA Tester** (owns what/why, gate approvals, and physical Android device testing on their Pixel 8). The agent executes all specs, diagrams, designs, code, tests, builds, and deployments. **Never skip a gate or start implementing before the preceding gate is approved.**
+
+---
+
+## Step 0: Project Mode (decide first)
+
+Ask or infer which mode applies, and say which you chose:
+
+| Mode | Path |
+| :--- | :--- |
+| **New project** | Stages 1 to 5 below, in order. |
+| **New feature on existing project** | Discovery, then a small spec (Stage 1, short), a short plan (Stage 2), design only if UI changes (Stage 3), Build, Test & Ship. |
+| **Bug fix or audit** | Discovery, baseline, then `superpowers:systematic-debugging` (reproduce, root cause, regression test, fix), Test & Ship. |
+| **Redesign or migration** | Discovery, baseline, a migration plan with rollback (Stage 2), then Build in small verified steps, Test & Ship. |
+
+### Discovery (required for every existing project)
+
+Before changing anything, read the repo and write a short **current-state doc** (`docs/current-state.md`): stack and versions, module/package structure, key flows, data model, conventions (naming, architecture pattern, DI, navigation), tests and how to run them, build and deploy steps, and known problems or TODOs. Use the `research` subagent for large repos. **Gate:** user approves the current-state doc.
+
+### Rules for existing projects
+
+1. **Keep the existing stack and conventions** unless the user approves a change. Do not substitute the default stack.
+2. **Baseline first:** run the existing build and tests and record what already passes and fails, so new breakage is distinguishable from old breakage. Do not claim a fix without a fresh run compared to this baseline.
+3. **Tests before changes to legacy code:** add characterization tests around the code you are about to touch, then change it (`superpowers:test-driven-development`).
+4. **Small, reviewable changes** in a git worktree (`superpowers:using-git-worktrees`), with `superpowers:requesting-code-review` per task.
+5. **Do not rewrite working code** outside the request. Note unrelated problems in the PR description instead of fixing them.
+6. **Protect user data:** for Room/SQLite schema changes, write and test a migration against a copy of real data; never use destructive fallback.
 
 ---
 
